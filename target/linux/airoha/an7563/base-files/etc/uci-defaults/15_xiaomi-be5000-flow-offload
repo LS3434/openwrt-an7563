@@ -5,7 +5,7 @@
 # load the frame engine stalls until a reboot. Only on a router (an access
 # point has no wan) and only once, so that a later choice in LuCI stays.
 case "$(board_name)" in
-tenda,te6l-pro|xiaomi,be5000) ;;
+tenda,me6-pro|tenda,te6l-pro|xiaomi,be5000) ;;
 *) exit 0 ;;
 esac
 [ "$(uci -q get an7552-npu.settings.offload_default)" = 1 ] && exit 0

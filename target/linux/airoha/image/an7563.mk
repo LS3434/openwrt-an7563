@@ -50,6 +50,13 @@ define Device/tenda_an7563
 	append-metadata
 endef
 
+define Device/tenda_me6-pro
+  $(Device/tenda_an7563)
+  DEVICE_MODEL := ME6 Pro
+  DEVICE_DTS := an7563-tenda-me6-pro
+endef
+TARGET_DEVICES += tenda_me6-pro
+
 define Device/tenda_te6l-pro
   $(Device/tenda_an7563)
   DEVICE_MODEL := TE6L Pro

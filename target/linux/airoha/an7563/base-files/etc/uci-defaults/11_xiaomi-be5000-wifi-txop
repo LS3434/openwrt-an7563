@@ -8,7 +8,7 @@
 . /lib/functions.sh
 
 case "$(board_name)" in
-tenda,te6l-pro|xiaomi,be5000) ;;
+tenda,me6-pro|tenda,te6l-pro|xiaomi,be5000) ;;
 *) exit 0 ;;
 esac
 

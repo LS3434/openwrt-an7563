@@ -1,5 +1,5 @@
 #!/bin/sh
-# Xiaomi BE5000, Tenda TE6L Pro: spread receive processing over both CPUs.
+# Xiaomi BE5000, Tenda TE6L Pro / ME6 Pro: spread receive processing over both CPUs.
 #
 # The generic script puts the Wi-Fi and Ethernet NAPI threads wherever its
 # load estimate lands, often on the same core. Here Wi-Fi (NAPI threads,
@@ -14,7 +14,7 @@
 generic=/usr/libexec/network/packet-steering.uc
 
 case "$(cat /tmp/sysinfo/board_name 2>/dev/null)" in
-tenda,te6l-pro|xiaomi,be5000) ;;
+tenda,me6-pro|tenda,te6l-pro|xiaomi,be5000) ;;
 *) exec "$generic" "$@" ;;
 esac
 

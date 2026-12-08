@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * Tenda ME6 Pro (MESH6EP, BE5100 mesh node, PCB 10058877 V1.0):
+ * MT7976DAN front end with five external FEMs, internal antennas,
+ * 2.5G WAN/LAN port and two 1G ports, separate Mesh and Reset buttons.
+ *
+ * From the stock firmware: the 1G jacks are switch ports 3 and 4 (VLANs 3
+ * and 4 with the CPU port 6 tagged; port 2 is unused). Mesh is GPIO 0,
+ * active low; U-Boot also drives GPIO 12 low, which is not an LED and is
+ * left alone.
+ */
+
+/dts-v1/;
+
+#include "an7563-tenda.dtsi"
+
+/ {
+	model = "Tenda ME6 Pro";
+	compatible = "tenda,me6-pro", "airoha,an7563", "airoha,en7581";
+};
+
+&keys {
+	wps {
+		label = "mesh";
+		linux,code = <KEY_WPS_BUTTON>;
+		gpios = <&an7563_pinctrl 0 GPIO_ACTIVE_LOW>;
+		debounce-interval = <10>;
+	};
+};
+
+&gsw_port3 {
+	label = "lan1";
+	status = "okay";
+};
+
+&gsw_port4 {
+	label = "lan2";
+	status = "okay";
+};

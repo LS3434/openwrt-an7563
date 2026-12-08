@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
- * Common parts of the Tenda AN7563 BE5100 boards (TE6L Pro / BE6L Pro):
- * Airoha AN7563PT, 512 MiB DDR, 128 MiB SPI-NAND,
+ * Common parts of the Tenda AN7563 BE5100 boards (TE6L Pro / BE6L Pro,
+ * ME6 Pro): Airoha AN7563PT, 512 MiB DDR, 128 MiB SPI-NAND,
  * MT7991AV + MT7976 (MT7992, 2+3 antennas, both PCIe links), EN8811HN
  * 2.5G port on GDM2, Reset on GPIO 5, status LEDs on GPIO 8 and 9.
  *
  * Board data (GPIOs, partitions, MAC and calibration offsets) comes from
- * the X-WRT Tenda BE6L Pro port (be825f128f8e) and the stock BE6L Pro boot
- * log and device tree; the SoC description, NPU and PCIe windows follow the
+ * the X-WRT Tenda BE6L Pro port (be825f128f8e) and the stock boot logs and
+ * device trees of the BE6L Pro and ME6 Pro, which are identical apart from
+ * a ramoops node; the SoC description, NPU and PCIe windows follow the
  * Xiaomi BE5000 in this tree.
  *
  * The stock Tenda bootloader is kept. It loads a "God1"-headed FIT from

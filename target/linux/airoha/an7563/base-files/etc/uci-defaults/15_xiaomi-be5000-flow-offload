@@ -4,7 +4,10 @@
 # The CPU path forwards only ~150-300 Mbit/s of Wi-Fi upload, and under that
 # load the frame engine stalls until a reboot. Only on a router (an access
 # point has no wan) and only once, so that a later choice in LuCI stays.
-[ "$(board_name)" = xiaomi,be5000 ] || exit 0
+case "$(board_name)" in
+tenda,te6l-pro|xiaomi,be5000) ;;
+*) exit 0 ;;
+esac
 [ "$(uci -q get an7552-npu.settings.offload_default)" = 1 ] && exit 0
 uci -q get network.wan >/dev/null || exit 0
 if [ -z "$(uci -q get firewall.@defaults[0].flow_offloading)" ]; then

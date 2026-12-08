@@ -17,6 +17,48 @@ define Device/airoha_an7563-evb
 endef
 TARGET_DEVICES += airoha_an7563-evb
 
+# Stock Tenda bootloader: 16-byte "God1" header before the FIT: magic, a
+# zero word, then the CRC32 and length of the payload (as in a gzip
+# trailer). The stock image1 header on an ME6 Pro has zero there too; the
+# "flags" U-Boot prints when it picks a bank are kept elsewhere.
+define Build/tenda-mkdualimageheader
+	printf '%b' "\x47\x6f\x64\x31\x00\x00\x00\x00" > "$@.new"
+	$(STAGING_DIR_HOST)/bin/libdeflate-gzip -c "$@" | tail -c8 >> "$@.new"
+	cat "$@" >> "$@.new"
+	mv "$@.new" "$@"
+endef
+
+# Stock Tenda bootloader and flash layout, shared by the AN7563 boards
+define Device/tenda_an7563
+  DEVICE_VENDOR := Tenda
+  DEVICE_PACKAGES := an7552-npu-firmware kmod-phy-airoha-en8811h \
+	kmod-mt7996e kmod-mt7992-23-firmware wpad-mbedtls iw nand-utils \
+	luci-app-an7552-npu
+  KERNEL_LOADADDR := 0x80088000
+  # As X-WRT: the initramfs goes into the FIT as a separate ramdisk, so
+  # the stock U-Boot does not have to unpack one large kernel image.
+  # Recursive (=): boards set DEVICE_DTS after including this base.
+  KERNEL_INITRAMFS = kernel-bin | lzma | \
+	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | \
+	pad-to 64k
+  KERNEL_SIZE := 6144k
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  UBINIZE_OPTS := -E 5
+  IMAGE/sysupgrade.bin := append-kernel | tenda-mkdualimageheader | \
+	check-size $$$$(KERNEL_SIZE) | sysupgrade-tar kernel=$$$$@ | \
+	append-metadata
+endef
+
+define Device/tenda_te6l-pro
+  $(Device/tenda_an7563)
+  DEVICE_MODEL := TE6L Pro
+  DEVICE_ALT0_VENDOR := Tenda
+  DEVICE_ALT0_MODEL := BE6L Pro
+  DEVICE_DTS := an7563-tenda-te6l-pro
+endef
+TARGET_DEVICES += tenda_te6l-pro
+
 # LuCI languages besides English, which is built in
 XIAOMI_BE5000_LUCI_LANGS := ru uk zh-cn de es fr pt-br
 

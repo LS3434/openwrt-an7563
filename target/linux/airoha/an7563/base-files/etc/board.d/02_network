@@ -28,6 +28,18 @@ an7563_setup_interfaces()
 		ucidef_set_interface_macaddr "wan" "$wan_mac"
 		ucidef_set_label_macaddr "$wan_mac"
 		;;
+	tenda,te6l-pro)
+		# The 2.5G WAN/LAN port (EN8811H on GDM2) is eth1, as on the
+		# BE5000, so the eth1 shaper and packet steering apply to it.
+		# Stock keeps the LAN address as text in CFG; WAN is the next one.
+		local lan_mac=$(mtd_get_mac_ascii CFG HW_NIC0_ADDR)
+		ucidef_set_interfaces_lan_wan "lan2 lan3 lan4" "eth1"
+		if [ -n "$lan_mac" ]; then
+			ucidef_set_interface_macaddr "lan" "$lan_mac"
+			ucidef_set_interface_macaddr "wan" "$(macaddr_add "$lan_mac" 1)"
+			ucidef_set_label_macaddr "$lan_mac"
+		fi
+		;;
 	*)
 		echo "Unsupported hardware. Network interfaces not initialized"
 		;;

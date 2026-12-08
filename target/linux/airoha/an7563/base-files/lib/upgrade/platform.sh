@@ -12,6 +12,10 @@ platform_check_image() {
 		echo "Expected an AN7563 FIT firmware image."
 		return 1
 		;;
+	tenda,te6l-pro)
+		nand_do_platform_check "$(board_name)" "$1"
+		return $?
+		;;
 	esac
 	echo "Unsupported board."
 	return 1
@@ -49,6 +53,7 @@ xiaomi_be5000_do_upgrade() {
 # point, so unload the driver directly.
 platform_pre_upgrade() {
 	case "$(board_name)" in
+	tenda,te6l-pro|\
 	xiaomi,be5000)
 		rmmod mt7996e 2>/dev/null
 		;;
@@ -58,6 +63,13 @@ platform_pre_upgrade() {
 
 platform_do_upgrade() {
 	case "$(board_name)" in
+	tenda,te6l-pro)
+		# "God1"-headed FIT in "kernel", squashfs and overlay in "ubi";
+		# same layout as X-WRT, the stock bootloader stays untouched
+		CI_KERNPART="kernel"
+		CI_UBIPART="ubi"
+		nand_do_upgrade "$1"
+		;;
 	xiaomi,be5000)
 		xiaomi_be5000_do_upgrade "$1"
 		;;

@@ -7,7 +7,10 @@
 
 . /lib/functions.sh
 
-[ "$(board_name)" = xiaomi,be5000 ] || exit 0
+case "$(board_name)" in
+tenda,te6l-pro|xiaomi,be5000) ;;
+*) exit 0 ;;
+esac
 
 [ -s /etc/config/wireless ] || /sbin/wifi config
 

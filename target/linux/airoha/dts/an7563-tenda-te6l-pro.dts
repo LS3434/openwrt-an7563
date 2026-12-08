@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * Tenda TE6L Pro / BE6L Pro (BE5100): MT7976CN front end, 2.5G WAN/LAN
+ * port and three 1G ports (switch ports 2-4), Mesh/Reset button.
+ */
+
+/dts-v1/;
+
+#include "an7563-tenda.dtsi"
+
+/ {
+	model = "Tenda TE6L Pro";
+	compatible = "tenda,te6l-pro", "airoha,an7563", "airoha,en7581";
+};
+
+&gsw_port2 {
+	label = "lan2";
+	status = "okay";
+};
+
+&gsw_port3 {
+	label = "lan3";
+	status = "okay";
+};
+
+&gsw_port4 {
+	label = "lan4";
+	status = "okay";
+};

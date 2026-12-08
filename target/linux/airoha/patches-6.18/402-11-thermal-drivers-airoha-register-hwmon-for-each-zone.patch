@@ -1,0 +1,32 @@
+From: Łukasz Szczur <lukasz2317@gmail.com>
+Subject: [PATCH] thermal/drivers/airoha: register a hwmon device for each zone
+
+Zones registered from DT get no hwmon device (thermal_of sets
+no_hwmon), so lm-sensors and other hwmon readers only see the
+Wi-Fi radios. Add one per zone with devm_thermal_add_hwmon_sysfs();
+it is a no-op stub without CONFIG_THERMAL_HWMON.
+
+Signed-off-by: Łukasz Szczur <lukasz2317@gmail.com>
+---
+--- a/drivers/thermal/airoha_thermal.c
++++ b/drivers/thermal/airoha_thermal.c
+@@ -12,6 +12,8 @@
+ #include <linux/regmap.h>
+ #include <linux/thermal.h>
+ 
++#include "thermal_hwmon.h"
++
+ /* SCU regs */
+ #define EN7581_PLLRG_PROTECT			0x268
+ #define EN7581_PWD_TADC				0x2ec
+@@ -938,6 +940,10 @@
+ 
+ 		if (!i)
+ 			priv->tz = tz;
++
++		/* OF zones get no hwmon device by default; lm-sensors needs one */
++		if (devm_thermal_add_hwmon_sysfs(dev, tz))
++			dev_warn(dev, "failed to add hwmon for zone %d\n", i);
+ 	}
+ 
+ 	platform_set_drvdata(pdev, priv);
